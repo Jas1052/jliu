@@ -1,475 +1,681 @@
 <!DOCTYPE html>
 <html lang="en">
-   <head>
-      <!-- Google Analytics -->
-      <script async src="https://www.googletagmanager.com/gtag/js?id=UA-90552416-1"></script>
-      <script>
-         window.dataLayer = window.dataLayer || [];
-         
-         function gtag() {
-           dataLayer.push(arguments);
-         }
-         gtag('js', new Date());
-         
-         gtag('config', 'UA-90552416-1');
-      </script>
-      <meta charset="utf-8">
-      <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-      <meta name="description" content="">
-      <meta name="author" content="">
-      <title>Jason Liu</title>
-      <link rel="icon" type="image/png" href="img/favicon.ico">
-      <!-- Bootstrap core CSS -->
-      <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-beta.2/css/bootstrap.min.css" integrity="sha384-PsH8R72JQ3SOdhVi3uxftmaW6Vc51MKb0q5P2rRUpPvrszuE4W1povHYgTpBfshb" crossorigin="anonymous">
-      <!-- Custom fonts for this template -->
-      <link href="https://use.fontawesome.com/releases/v5.0.2/css/all.css" rel="stylesheet">
-      <script defer src="https://use.fontawesome.com/releases/v5.0.2/js/all.js"></script>
-      <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
-      <link href='https://fonts.googleapis.com/css?family=Kaushan+Script' rel='stylesheet' type='text/css'>
-      <link href='https://fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic,700italic' rel='stylesheet' type='text/css'>
-      <link href='https://fonts.googleapis.com/css?family=Roboto+Slab:400,100,300,700' rel='stylesheet' type='text/css'>
-      <!-- Custom styles for this template -->
-      <link href="css/style.css" rel="stylesheet">
-   </head>
-   <body id="page-top">
-      <!-- Navigation -->
-      <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
-         <div class="container">
-            <a class="navbar-brand js-scroll-trigger" href="#page-top">Jason Liu</a>
-            <button class="navbar-toggler navbar-toggler-right" type="button" data-toggle="collapse" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
-            Menu
-            <i class="fa fa-bars"></i>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Jason Liu - ML Systems &amp; Distributed Infrastructure</title>
+    <meta
+      name="description"
+      content="Jason Liu leads ML systems and model development for Google Cloud Storage (GCS), building cloud-scale inference platforms, lightweight models, and high-throughput distributed systems."
+    />
+    <meta name="author" content="Jason Liu" />
+    <link rel="canonical" href="https://jasonjliu.com/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://jasonjliu.com/" />
+    <meta property="og:title" content="Jason Liu - ML Systems &amp; Distributed Infrastructure" />
+    <meta
+      property="og:description"
+      content="Leading ML systems and model development for Google Cloud Storage (GCS). Cloud-scale inference, lightweight model research, and high-throughput distributed systems across Google and AWS."
+    />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg" />
+    <link rel="alternate icon" href="img/favicon.ico" />
+
+    <!-- Pre-paint theme initialization -->
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem('jasonjliu-theme') === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Fonts: Newsreader (Editorial Display), Inter (UI/Body), JetBrains Mono (Metadata) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/style.css" />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Jason Liu",
+        "url": "https://jasonjliu.com/",
+        "email": "mailto:jliu1052@gmail.com",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Google"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "University of Wisconsin-Madison"
+        },
+        "sameAs": [
+          "https://github.com/jas1052",
+          "https://www.linkedin.com/in/jas1052"
+        ]
+      }
+    </script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <!-- Navigation -->
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top" id="nav-brand">
+          <span>Jason Liu</span>
+          <span class="brand-mark">ML / Systems</span>
+        </a>
+
+        <nav class="nav-desktop" aria-label="Primary navigation">
+          <ul class="nav-links">
+            <li><a class="nav-link" href="#experience" id="nav-experience">Experience</a></li>
+            <li><a class="nav-link" href="#expertise" id="nav-expertise">Expertise</a></li>
+            <li><a class="nav-link" href="#education" id="nav-education">Education</a></li>
+            <li><a class="nav-link" href="#contact" id="nav-contact">Contact</a></li>
+          </ul>
+          <div class="nav-actions">
+            <a
+              class="nav-resume"
+              id="nav-resume-link"
+              href="documents/Jason_Liu_Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>Resume</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7" />
+                <path d="M7 7h10v10" />
+              </svg>
+            </a>
+            <button
+              type="button"
+              class="icon-btn"
+              id="theme-toggle-desktop"
+              data-theme-toggle
+              aria-label="Switch to dark theme"
+              aria-pressed="false"
+            >
+              <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg>
+              <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2" />
+                <path d="M12 20v2" />
+                <path d="m4.93 4.93 1.41 1.41" />
+                <path d="m17.66 17.66 1.41 1.41" />
+                <path d="M2 12h2" />
+                <path d="M20 12h2" />
+                <path d="m6.34 17.66-1.41 1.41" />
+                <path d="m19.07 4.93-1.41 1.41" />
+              </svg>
             </button>
-            <div class="collapse navbar-collapse" id="navbarResponsive">
-               <ul class="navbar-nav text-uppercase ml-auto">
-                  <li class="nav-item">
-                     <a class="nav-link js-scroll-trigger" href="#About">About</a>
-                  </li>
-                  <li class="nav-item">
-                     <a class="nav-link js-scroll-trigger" href="#project">project</a>
-                  </li>
-                  <li class="nav-item">
-                     <a class="nav-link js-scroll-trigger" href="#experience">Experience</a>
-                  </li>
-                  <li class="nav-item">
-                     <a class="nav-link js-scroll-trigger" href="#links">Links</a>
-                  </li>
-               </ul>
-            </div>
-         </div>
+          </div>
+        </nav>
+
+        <div class="mobile-controls">
+          <button
+            type="button"
+            class="icon-btn"
+            id="theme-toggle-mobile"
+            data-theme-toggle
+            aria-label="Switch to dark theme"
+            aria-pressed="false"
+          >
+            <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2" />
+              <path d="M12 20v2" />
+              <path d="m4.93 4.93 1.41 1.41" />
+              <path d="m17.66 17.66 1.41 1.41" />
+              <path d="M2 12h2" />
+              <path d="M20 12h2" />
+              <path d="m6.34 17.66-1.41 1.41" />
+              <path d="m19.07 4.93-1.41 1.41" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="icon-btn"
+            id="mobile-menu-toggle"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+          >
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="17" x2="20" y2="17" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" hidden>
+        <ul class="mobile-nav-list">
+          <li><a class="mobile-nav-link" href="#experience">Experience</a></li>
+          <li><a class="mobile-nav-link" href="#expertise">Expertise</a></li>
+          <li><a class="mobile-nav-link" href="#education">Education</a></li>
+          <li><a class="mobile-nav-link" href="#contact">Contact</a></li>
+          <li>
+            <a
+              class="mobile-nav-link"
+              href="documents/Jason_Liu_Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>Download Resume (PDF)</span>
+              <span aria-hidden="true">&nearr;</span>
+            </a>
+          </li>
+        </ul>
       </nav>
-      <!-- Header -->
-      <header class="masthead">
-         <div class="container">
-            <div class="intro-text">
-               <div class="container">
-                  <div class="row text-center">
-                     <div class="col-md-12 col-lg-4">
-                        <div class="team-member reveal">
-                           <img class="mx-auto rounded-circle" src="img/pfp/pfp.png" alt="jasonjliu">
-                           <h4>Jason Liu</h4>
-                           <p class="text-muted">Software Engineer</p>
-                           <ul class="list-inline social-buttons">
-                              <li class="list-inline-item">
-                                 <a href="https://www.github.com/jas1052" data-toggle="tooltip" data-placement="bottom" title="GitHub">
-                                 <i class="fab fa-github"></i>
-                                 </a>
-                              </li>
-                              <li class="list-inline-item">
-                                 <a href="https://www.linkedin.com/in/jas1052" data-toggle="tooltip" data-placement="bottom" offset="20" title="LinkedIn">
-                                 <i class="fab fa-linkedin-in"></i>
-                                 </a>
-                              </li>
-                              <li class="list-inline-item">
-                                 <a href="documents/Jason_Liu_Resume.pdf" data-toggle="tooltip" data-placement="bottom" title="Resume">
-                                 <i class="far fa-file-alt"></i>
-                                 </a>
-                              </li>
-                           </ul>
-                        </div>
-                     </div>
-                     <div class="hidden-md col-lg-1" id="spacing"></div>
-                     <div class="col-md-12 col-lg-7">
-                        <h3 class="text-left reveal">Hi! I'm Jason. </h3>
-                        <br>
-                        <p class="text-left text-muted reveal"> I'm currently a software engineer at Amazon at HQ2, near DC. I graduated from University of Wisconsin-Madison with a major in CS and minors in math and business.
-                        </p>
-                        <p class="text-left text-muted reveal"> 
-                           I love learning interesting things with a special passion for STEM related research. I hope to eventually complete a masters in predictive machine learning. Outside of academics, I love cooking, playing videogames, and waking up tired.
-                        </p>
-                        <p class="text-left text-muted reveal"> 
-                        </p>
-                        <p class="text-left text-muted reveal">
-                           If you want to get in touch, you can contact me at <b> jliu1052&#64;gmail.com. </b>.
-                        </p>
-                     </div>
-                  </div>
-               </div>
+    </header>
+
+    <main id="main-content">
+      <!-- Hero -->
+      <section class="hero" aria-labelledby="hero-heading">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">ML Systems &middot; <span class="nowrap">Distributed Infrastructure</span></p>
+            <h1 class="hero-title" id="hero-heading">Jason Liu</h1>
+            <p class="hero-lead">
+              Leading ML systems and model development for Google Cloud Storage (GCS),
+              driving bulk annotation, cloud-scale inference platforms, and
+              lightweight models across petabytes and trillions of objects.
+            </p>
+            <p class="hero-sub">
+              Over six years across Google and Amazon Web Services, I have led applied
+              ML research and architected high-throughput distributed backends,
+              spanning custom embeddings and automated distillation, millions-of-QPS
+              consumer infrastructure, and large-scale cloud region automation.
+            </p>
+
+            <div class="hero-actions">
+              <a
+                class="btn btn-primary"
+                id="hero-resume-btn"
+                href="documents/Jason_Liu_Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="16" y1="13" x2="8" y2="13" />
+                  <line x1="16" y1="17" x2="8" y2="17" />
+                </svg>
+                <span>View Resume</span>
+              </a>
+
+              <button
+                type="button"
+                class="btn btn-secondary"
+                id="hero-copy-email"
+                data-copy-email
+              >
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="20" height="16" x="2" y="4" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+                <span data-copy-label>jliu1052@gmail.com</span>
+              </button>
             </div>
-         </div>
-      </header>
-      <!-- Project Grid -->
-      <section class="bg-light" id="project">
-         <div class="container">
-            <div class="row">
-               <div class="col-lg-12 text-center reveal">
-                  <h2 class="section-heading text-uppercase">Projects</h2>
-                  <h3 class="section-subheading text-muted">What I've been working on.</h3>
-               </div>
+
+            <div class="hero-links" aria-label="External profiles">
+              <a
+                class="social-link"
+                id="hero-linkedin-link"
+                href="https://www.linkedin.com/in/jas1052"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                </svg>
+                <span>LinkedIn</span>
+              </a>
+
+              <a
+                class="social-link"
+                id="hero-github-link"
+                href="https://github.com/jas1052"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z" />
+                </svg>
+                <span>GitHub</span>
+              </a>
+
+              <a
+                class="social-link"
+                id="hero-mailto-link"
+                href="mailto:jliu1052@gmail.com"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m22 2-7 20-4-9-9-4Z" />
+                  <path d="M22 2 11 13" />
+                </svg>
+                <span>Send email</span>
+              </a>
             </div>
-            <div class="row">
-               <div class="col-md-4 col-sm-6 project-item reveal">
-                  <a class="project-link" data-toggle="modal" href="#projectModal1">
-                     <div class="project-hover">
-                        <div class="project-hover-content">Learn More</div>
-                     </div>
-                     <img class="img-fluid" src="img/projects/othello.png" alt="othello">
-                  </a>
-                  <div class="project-caption">
-                     <h4>Othello AI</h4>
-                     <p class="text-muted">Alpha-Beta and Monte Carlo Search</p>
-                  </div>
-               </div>
-               <div class="col-md-4 col-sm-6 project-item reveal">
-                  <a class="project-link" data-toggle="modal" href="#projectModal2">
-                     <div class="project-hover">
-                        <div class="project-hover-content">Learn More</div>
-                     </div>
-                     <img class="img-fluid" src="img/projects/gitlapse.png" alt="gitlapse">
-                  </a>
-                  <div class="project-caption">
-                     <h4>Git Lapse</h4>
-                     <p class="text-muted">Optimized Git Visualization</p>
-                  </div>
-               </div>
-               <div class="col-md-4 col-sm-6 project-item reveal">
-                  <a class="project-link" data-toggle="modal" href="#projectModal3">
-                     <div class="project-hover">
-                        <div class="project-hover-content">Learn More</div>
-                     </div>
-                     <img class="img-fluid" src="img/projects/canny.png" alt="cannyedgedetection">
-                  </a>
-                  <div class="project-caption">
-                     <h4>Canny Edge Detection</h4>
-                     <p class="text-muted">Yes, That's My Plant</p>
-                  </div>
-               </div>
-               <div class="col-md-4 col-sm-6 project-item reveal">
-                  <a class="project-link" data-toggle="" href="https://jas1052.github.io/mini-projects/games/snake/snake.html">
-                     <div class="project-hover">
-                        <div class="project-hover-content">Learn More</div>
-                     </div>
-                     <img class="img-fluid" src="img/projects/snake.png" alt="">
-                  </a>
-                  <div class="project-caption">
-                     <h4>Snake</h4>
-                     <p class="text-muted">Fun to Make, Fun to Play</p>
-                  </div>
-               </div>
-               <div class="col-md-4 col-sm-6 project-item reveal">
-                  <a class="project-link" data-toggle="modal" href="#projectModal5">
-                     <div class="project-hover">
-                        <div class="project-hover-content">Learn More</div>
-                     </div>
-                     <img class="img-fluid" src="img/projects/NPDS_flowchart.png" alt="">
-                  </a>
-                  <div class="project-caption">
-                     <h4>Nexus-Portal-Doors</h4>
-                     <p class="text-muted">A MEAN Solution to the Semantic Web</p>
-                  </div>
-               </div>
-               <div class="col-md-4 col-sm-6 project-item reveal">
-                  <a class="project-link" data-toggle="modal" href="#projectModal6">
-                     <div class="project-hover">
-                        <div class="project-hover-content">Learn More</div>
-                     </div>
-                     <img class="img-fluid" src="img/projects/mini-projects.png" alt="">
-                  </a>
-                  <div class="project-caption">
-                     <h4>Practice Algorithms</h4>
-                     <p class="text-muted">Simple, Quick Algorithms</p>
-                  </div>
-               </div>
+          </div>
+
+          <aside class="profile-card" aria-label="Profile overview">
+            <div class="portrait-wrap">
+              <img
+                class="portrait-img"
+                src="img/pfp/pfp.png"
+                alt="Portrait of Jason Liu"
+                width="640"
+                height="640"
+              />
             </div>
-         </div>
+            <dl class="profile-ledger">
+              <div class="ledger-row">
+                <dt>Current</dt>
+                <dd>Google Cloud Storage (GCS)</dd>
+              </div>
+              <div class="ledger-row">
+                <dt>Prior</dt>
+                <dd>Google One, AWS</dd>
+              </div>
+              <div class="ledger-row">
+                <dt>Focus</dt>
+                <dd>ML Systems &amp; Distributed Infra</dd>
+              </div>
+              <div class="ledger-row">
+                <dt>Education</dt>
+                <dd>B.S. CS, UW-Madison</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
       </section>
+
+      <!-- Selected Impact Ledger -->
+      <section class="impact-band" aria-label="Selected scale and impact">
+        <div class="container">
+          <div class="impact-grid">
+            <div class="impact-item reveal">
+              <span class="impact-metric">O(PB) &middot; Trillions of Objects</span>
+              <p class="impact-label">
+                Driving bulk annotation, lightweight model inference, and agentic
+                retrieval strategy across Google Cloud Storage.
+              </p>
+            </div>
+            <div class="impact-item reveal">
+              <span class="impact-metric">10M+ Subscribers / Year</span>
+              <p class="impact-label">
+                Built Google One's millions-of-QPS growth and offer signal backend
+                serving Google One, Gmail, and Photos.
+              </p>
+            </div>
+            <div class="impact-item reveal">
+              <span class="impact-metric">8 Months &rarr; 4 Weeks</span>
+              <p class="impact-label">
+                Led AWS region build automation and high-throughput dependency graph
+                validation for new region turnups.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- Experience -->
-      <section id="experience">
-         <div class="container">
-            <div class="row">
-               <div class="col-lg-12 text-center reveal">
-                  <h2 class="section-heading text-uppercase">Experience</h2>
-                  <h3 class="section-subheading text-muted">Past employment</h3>
-               </div>
+      <section class="section" id="experience" aria-labelledby="experience-heading">
+        <div class="container">
+          <div class="section-header reveal">
+            <div>
+              <p class="section-kicker">01 - Career</p>
+              <h2 class="section-title" id="experience-heading">Experience</h2>
             </div>
-            <div class="row">
-               <div class="row justify-content-center">
-                  <div class="col-lg-3 text-center reveal">
-                     <a href="https://aws.amazon.com/">
-                     <img class="img-fluid" src="img/employment/aws.png" alt="Amazon Web Services">
-                     </a>
+            <p class="section-note">
+              Leading applied ML systems and high-scale cloud infrastructure across
+              Google and AWS.
+            </p>
+          </div>
+
+          <div class="experience-list">
+            <!-- Google -->
+            <article class="company-block reveal">
+              <div class="company-meta">
+                <h3 class="company-name">Google</h3>
+                <span class="company-tenure">Feb 2022 - Present</span>
+              </div>
+
+              <div class="roles-stack">
+                <div class="role-entry">
+                  <div class="role-header">
+                    <h4 class="role-title">Google Cloud Platform Storage (GCS)</h4>
+                    <span class="role-dates">Oct 2025 - Present</span>
                   </div>
-                  <div class="col-lg-3 text-center reveal">
-                     <a href="https://www.jpmorgan.com/">
-                     <img class="img-fluid" src="img/employment/jpmorganchase.png" alt="JP Morgan Chase">
-                     </a>
-                  </div>
-               </div>
-               <div class="row justify-content-center">
-                  <div class="col-lg-3 text-center reveal">
-                     <a href="https://www.capitalone.com/">
-                     <img class="img-fluid" src="img/employment/capitalone.jpg" alt="Capital One">
-                     </a>
-                  </div>
-                  <div class="col-lg-3 text-center reveal">
-                     <a href="https://www.brainhealthalliance.org/">
-                     <img class="img-fluid" src="img/employment/BHAVI.png" alt="BHAVI">
-                     </a>
-                  </div>
-               </div>
-            </div>
-         </div>
-      </section>
-      <!-- Learn -->
-      <section class="bg-light" id="links">
-         <div class="container">
-            <div class="row">
-               <div class="col-lg-12 text-center">
-                  <h2 class="section-heading text-uppercase">Links</h2>
-                  <h3 class="section-subheading text-muted">What I'm Currently Learning</h3>
-               </div>
-            </div>
-            <div class="row">
-               <div class="col-md-4"></div>
-               <div class="col-md-4 col-sm-6 project-item reveal">
-                  <a class="project-link" href="http://cs224d.stanford.edu/syllabus.html">
-                     <div class="project-hover">
-                        <div class="project-hover-content">Learn More</div>
-                     </div>
-                     <img class="img-fluid" src="img/projects/treeFrontSentiment.png" alt="cannyedgedetection">
-                  </a>
-                  <div class="project-caption">
-                     <h4>Stanford's Natural Language Processing</h4>
-                     <p class="text-muted">Machine Learning for Language</p>
-                  </div>
-               </div>
-            </div>
-         </div>
-      </section>
-      <!-- Footer -->
-      <footer>
-         <div class="container">
-            <div class="row">
-               <div class="col-md-4">
-                  <span id="love" class="copyright">Made with 
-                  <i class="fas fa-heart fa-lg text-danger"></i>
-                  </span>  
-               </div>
-               <div class="col-md-4">
-                  <ul class="list-inline social-buttons">
-                     <li class="list-inline-item">
-                        <a href="https://www.github.com/jas1052" data-toggle="tooltip" data-placement="top" title="GitHub">
-                        <i class="fab fa-github"></i>
-                        </a>
-                     </li>
-                     <li class="list-inline-item">
-                        <a href="https://www.linkedin.com/in/jas1052" data-toggle="tooltip" data-placement="top" offset="20" title="LinkedIn">
-                        <i class="fab fa-linkedin-in"></i>
-                        </a>
-                     </li>
-                     <li class="list-inline-item">
-                        <a href="documents/Jason_Liu_Resume.pdf" data-toggle="tooltip" data-placement="top" title="Resume">
-                        <i class="far fa-file-alt"></i>
-                        </a>
-                     </li>
+                  <p class="role-org">ML Lead - Bulk Annotation, Inference Platform &amp; Model Strategy</p>
+                  <ul class="role-bullets">
+                    <li>
+                      Drove GCS's bulk annotation, inference platform, and model
+                      development strategy to unlock customer data for object
+                      enrichment and agentic retrieval across
+                      <strong>O(PB) and trillions of objects</strong>.
+                    </li>
+                    <li>
+                      Developed in-house, lightweight models to support inference at
+                      cloud scale, owning end-to-end research, architecture selection,
+                      and product fit.
+                    </li>
+                    <li>
+                      Led research into custom embeddings, automated distillation, and
+                      managed fine-tuning across generative and non-generative models.
+                    </li>
                   </ul>
-               </div>
-               <div class="col-md-4">
-                  <span class="copyright">Updated 12/2018</span>
-               </div>
-            </div>
-         </div>
-      </footer>
-      <!-- Projects Modals -->
-      <!-- Modal 1 -->
-      <div class="project-modal modal fade" id="projectModal1" tabindex="-1" role="dialog" aria-hidden="true">
-         <div class="modal-dialog">
-            <div class="modal-content">
-               <div class="close-modal" data-dismiss="modal">
-                  <div class="lr">
-                     <div class="rl"></div>
+                  <div class="tag-row" aria-label="Technologies and focus areas">
+                    <span class="tag">PyTorch</span>
+                    <span class="tag">JAX-on-Beam</span>
+                    <span class="tag">Distillation</span>
+                    <span class="tag">Fine-Tuning</span>
+                    <span class="tag">Custom Embeddings</span>
+                    <span class="tag">GCS</span>
                   </div>
-               </div>
-               <div class="container">
-                  <div class="row">
-                     <div class="col-lg-8 mx-auto">
-                        <div class="modal-body">
-                           <!-- Project Details Go Here -->
-                           <h2 class="text-uppercase">Othello AI</h2>
-                           <p class="item-intro text-muted">Uses Alpha-Beta pruning and Monte Carlo Tree Search for othello AI</p>
-                           <img class="img-fluid d-block mx-auto" src="img/projects/othello.png" alt="othello">
-                           <p class="text-dark text-justify">
-                              Othello is a classic game, involving two players who fight over control of a board. Much like a game of chess, each turn elicits more and more options for each following move, creating a decision tree that grows exponentially. In order to create a feasible
-                              and explorable decision tree, this project takes advantage of game theory algorithms that enable the "AI" to prune decision that are mathematically least optimal. It's impossible to describe these algorithms in a short summary, but I
-                              will try to avoid technical explainations and simply just link thorough explainations.
-                           </p>
-                           <p class="text-dark text-justify">
-                              The most basic of turn-based games is <a class="text-info" href="https://en.wikipedia.org/wiki/Minimax">mini-max</a> where weights are determined that offer the min or max value options for each move branch. <a class="text-info" href="https://en.wikipedia.org/wiki/Alpha%E2%80%93beta_pruning">Alpha-Beta pruning</a>                  builds off this by eliminating branches that are compartatively less optimal. Lastly,
-                              <a class="text-info" href="https://en.wikipedia.org/wiki/Monte_Carlo_tree_search">Monte Carlo Tree Search</a> integrates probability, essentially finding the branch with the highest possibility of the higher moves. This offer several
-                              advantages. While alpha-beta essentially guarentees the best move to a specific depth, the depth is limited, even with pruning. Meanwhile, Monte Carlo simply chooses to follow the path with the best probability, exploring a greater depth.
-                              However, it can suffer from uncertainty and missed optimal moves. In the end, implementation is essentialy. However, I found that Monte Carlo was more effective around 60% of the time.
-                           </p>
-                           <p class="text-dark text-justify">
-                              See the repository <a class="text-info" href="https://github.com/Jas1052/othello-ai">here.</a>
-                           </p>
-                        </div>
-                     </div>
+                </div>
+
+                <div class="role-entry">
+                  <div class="role-header">
+                    <h4 class="role-title">Google One</h4>
+                    <span class="role-dates">Feb 2022 - Oct 2025</span>
                   </div>
-               </div>
+                  <p class="role-org">Growth &amp; Offer Infrastructure</p>
+                  <ul class="role-bullets">
+                    <li>
+                      Developed Google One's backend growth and offer infrastructure,
+                      providing user signals for subscriptions, messaging, and offers
+                      to drive <strong>10+ million additional subscribers per year</strong>.
+                    </li>
+                    <li>
+                      Optimized signal latency and data consistency to deliver faster,
+                      more accurate data across Google One, Gmail, and Google Photos.
+                    </li>
+                    <li>
+                      Designed high-throughput services supporting
+                      <strong>millions of QPS</strong> utilizing Java, C++, and Google
+                      Spanner.
+                    </li>
+                  </ul>
+                  <div class="tag-row" aria-label="Technologies and focus areas">
+                    <span class="tag">Java</span>
+                    <span class="tag">C++</span>
+                    <span class="tag">Google Spanner</span>
+                    <span class="tag">BigQuery</span>
+                    <span class="tag">Pub/Sub</span>
+                    <span class="tag">Latency Optimization</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Amazon Web Services -->
+            <article class="company-block reveal">
+              <div class="company-meta">
+                <h3 class="company-name">Amazon Web Services</h3>
+                <span class="company-tenure">May 2020 - Feb 2022</span>
+              </div>
+
+              <div class="roles-stack">
+                <div class="role-entry">
+                  <div class="role-header">
+                    <h4 class="role-title">Region Build Automation</h4>
+                    <span class="role-dates">May 2020 - Feb 2022</span>
+                  </div>
+                  <p class="role-org">Cloud Infrastructure &amp; Orchestration</p>
+                  <ul class="role-bullets">
+                    <li>
+                      Led region build reduction efforts, designing new backend
+                      architectures to automate AWS region turnups from
+                      <strong>eight months to four weeks</strong>.
+                    </li>
+                    <li>
+                      Designed graph-traversal algorithms to validate complex service
+                      dependencies reliably for high-throughput workloads.
+                    </li>
+                    <li>
+                      Built production backend services leveraging DynamoDB, Lambda,
+                      and S3 with Java and Python.
+                    </li>
+                  </ul>
+                  <div class="tag-row" aria-label="Technologies and focus areas">
+                    <span class="tag">Java</span>
+                    <span class="tag">Python</span>
+                    <span class="tag">DynamoDB</span>
+                    <span class="tag">AWS Lambda</span>
+                    <span class="tag">S3</span>
+                    <span class="tag">Orchestration</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Earlier Internships -->
+          <div class="earlier-block reveal">
+            <div>
+              <h3 class="earlier-heading">Earlier Experience</h3>
+              <p class="earlier-sub">Internships</p>
             </div>
-         </div>
+            <div class="internships-grid">
+              <article class="internship-card">
+                <div class="internship-top">
+                  <h4 class="internship-company">JP Morgan Chase</h4>
+                  <span class="internship-date">Jun - Aug 2019</span>
+                </div>
+                <p class="internship-desc">
+                  Developed an analytics application for American Depository Receipts
+                  (ADRs), tracking billions in investments.
+                </p>
+              </article>
+
+              <article class="internship-card">
+                <div class="internship-top">
+                  <h4 class="internship-company">Capital One</h4>
+                  <span class="internship-date">Jun - Aug 2018</span>
+                </div>
+                <p class="internship-desc">
+                  Developed banking applications for credit card and savings products
+                  leveraging Angular and Java.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Technical Expertise -->
+      <section class="section" id="expertise" aria-labelledby="expertise-heading">
+        <div class="container">
+          <div class="section-header reveal">
+            <div>
+              <p class="section-kicker">02 - Capabilities</p>
+              <h2 class="section-title" id="expertise-heading">Technical Expertise</h2>
+            </div>
+            <p class="section-note">
+              Bridging applied machine learning research with production cloud systems.
+            </p>
+          </div>
+
+          <div class="expertise-grid">
+            <article class="expertise-card reveal">
+              <span class="expertise-index">01 / APPLIED ML</span>
+              <h3 class="expertise-title">Machine Learning &amp; Inference</h3>
+              <p class="expertise-desc">
+                End-to-end model strategy for cloud-scale workloads: lightweight
+                architectures, custom retrieval embeddings, and automated post-training
+                pipelines.
+              </p>
+              <div class="tag-row">
+                <span class="tag">Distillation</span>
+                <span class="tag">Fine-Tuning</span>
+                <span class="tag">Custom Embeddings</span>
+                <span class="tag">Model Routing</span>
+                <span class="tag">Data Selection</span>
+                <span class="tag">Evaluation</span>
+              </div>
+            </article>
+
+            <article class="expertise-card reveal">
+              <span class="expertise-index">02 / DISTRIBUTED SYSTEMS</span>
+              <h3 class="expertise-title">Scale &amp; Reliability</h3>
+              <p class="expertise-desc">
+                Designing strongly consistent, low-latency backends built to serve
+                millions of queries per second and orchestrate petabyte-scale data
+                pipelines.
+              </p>
+              <div class="tag-row">
+                <span class="tag">Load Balancing</span>
+                <span class="tag">Sharding</span>
+                <span class="tag">Pub/Sub</span>
+                <span class="tag">Orchestration</span>
+                <span class="tag">Latency Optimization</span>
+              </div>
+            </article>
+
+            <article class="expertise-card reveal">
+              <span class="expertise-index">03 / CLOUD</span>
+              <h3 class="expertise-title">Cloud Infrastructure</h3>
+              <p class="expertise-desc">
+                Hands-on architecture and production operations across both Google
+                Cloud Platform and Amazon Web Services storage, compute, and databases.
+              </p>
+              <div class="tag-row">
+                <span class="tag">GCP Spanner</span>
+                <span class="tag">BigQuery</span>
+                <span class="tag">GCS</span>
+                <span class="tag">GCE</span>
+                <span class="tag">AWS DynamoDB</span>
+                <span class="tag">Lambda</span>
+                <span class="tag">S3</span>
+              </div>
+            </article>
+
+            <article class="expertise-card reveal">
+              <span class="expertise-index">04 / STACK</span>
+              <h3 class="expertise-title">Languages &amp; Frameworks</h3>
+              <p class="expertise-desc">
+                Shipping latency-critical backend services in Java and C++ alongside
+                large-scale ML training and distributed batch inference in Python and
+                JAX.
+              </p>
+              <div class="tag-row">
+                <span class="tag">Python</span>
+                <span class="tag">Java</span>
+                <span class="tag">C++</span>
+                <span class="tag">SQL</span>
+                <span class="tag">JavaScript</span>
+                <span class="tag">PyTorch</span>
+                <span class="tag">JAX-on-Beam</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Education -->
+      <section class="section" id="education" aria-labelledby="education-heading">
+        <div class="container">
+          <div class="education-row reveal">
+            <div>
+              <p class="section-kicker">03 - Background</p>
+              <h2 class="section-title" id="education-heading">Education</h2>
+            </div>
+
+            <article class="education-card">
+              <div>
+                <h3 class="education-school">University of Wisconsin-Madison</h3>
+                <p class="education-degree">Bachelor of Science in Computer Science</p>
+                <p class="education-minors">Minors in Mathematics and Business</p>
+              </div>
+              <div class="education-meta">
+                <span>Sept 2017 - May 2020</span>
+                <span class="education-gpa">GPA 3.82</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section class="contact-section" id="contact" aria-labelledby="contact-heading">
+        <div class="container contact-box reveal">
+          <div>
+            <p class="section-kicker">04 - Connect</p>
+            <h2 class="contact-title" id="contact-heading">Get in touch</h2>
+            <p class="contact-copy">
+              Interested in discussing ML systems, cloud-scale infrastructure, or
+              engineering opportunities? Feel free to reach out directly by email or
+              connect on LinkedIn.
+            </p>
+          </div>
+
+          <div class="contact-actions">
+            <div class="contact-buttons">
+              <a
+                class="btn btn-primary"
+                id="contact-email-btn"
+                href="mailto:jliu1052@gmail.com"
+              >
+                <span>Email Jason</span>
+              </a>
+              <button
+                type="button"
+                class="btn btn-secondary"
+                id="contact-copy-email"
+                data-copy-email
+              >
+                <span data-copy-label>Copy address</span>
+              </button>
+              <a
+                class="btn btn-secondary"
+                id="contact-resume-btn"
+                href="documents/Jason_Liu_Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>Resume PDF</span>
+              </a>
+            </div>
+            <span class="email-note">jliu1052@gmail.com</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>&copy; 2026 Jason Liu</span>
+        <div class="footer-links">
+          <a href="https://www.linkedin.com/in/jas1052" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://github.com/jas1052" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="documents/Jason_Liu_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+          <a href="mailto:jliu1052@gmail.com">Email</a>
+        </div>
       </div>
-      <!-- Modal 2 -->
-      <div class="project-modal modal fade" id="projectModal2" tabindex="-1" role="dialog" aria-hidden="true">
-         <div class="modal-dialog">
-            <div class="modal-content">
-               <div class="close-modal" data-dismiss="modal">
-                  <div class="lr">
-                     <div class="rl"></div>
-                  </div>
-               </div>
-               <div class="container">
-                  <div class="row">
-                     <div class="col-lg-8 mx-auto">
-                        <div class="modal-body">
-                           <!-- Project Details Go Here -->
-                           <h2 class="text-uppercase">Git Lapse</h2>
-                           <p class="item-intro text-muted">A optimization for git targeted visualization</p>
-                           <img class="img-fluid d-block mx-auto" src="img/projects/gitlapse.png" alt="gitlapse">
-                           <p class="text-dark text-justify">
-                              Created for the Web and Mobile Research Lab, Git Lapse is a web app that enables visualization of Git commits, taking advantage of Myer's Diff Algorithm, which is optimized between texts that are similar. Myer's algorithm is ideal for capsulizing the
-                              difference in Git commits because commits rarely feature drastic changes, usually opting for incremental changes. Thus, combining Myer's Diff Algorithm with a simple text comparator enables quick generation of visualization.
-                           </p>
-                           <p class="text-dark text-justify">
-                              Learn more
-                              <a class="text-info" href="https://docs.google.com/presentation/d/1vSXG4YvjbgEfX9SN9O3M9kO8EHhxTfjWKOZ3r4FyPTc/edit?usp=sharing">here.</a>
-                           </p>
-                        </div>
-                     </div>
-                  </div>
-               </div>
-            </div>
-         </div>
-      </div>
-      <!-- Modal 3 -->
-      <div class="project-modal modal fade" id="projectModal3" tabindex="-1" role="dialog" aria-hidden="true">
-         <div class="modal-dialog">
-            <div class="modal-content">
-               <div class="close-modal" data-dismiss="modal">
-                  <div class="lr">
-                     <div class="rl"></div>
-                  </div>
-               </div>
-               <div class="container">
-                  <div class="row">
-                     <div class="col-lg-8 mx-auto">
-                        <div class="modal-body">
-                           <!-- Project Details Go Here -->
-                           <h2 class="text-uppercase">Canny Edge Detection</h2>
-                           <p class="item-intro text-muted">Can, Can, Can You Detect My Edges?</p>
-                           <img class="img-fluid d-block mx-auto" src="img/projects/canny.png" " alt="cannyedgedetection">
-                           <p class="text-justify ">
-                              I am not proud of how long this took me, but is that not a cool picture or what? Canny Edge detection is a spin of Sobel
-                              edge detection. However, it is much better at finding definitive edges instead of simply providing context in lines. First, Canny
-                              smooths the entire image, typically done through a Gaussian filter which reduces noise and stray pixels in an image. Next, Canny
-                              finds the gradient for each pixel, done through the Sobel operator. Finally, the most important step is to trace the edges,
-                              which is done by finding all the pixels that are above a gradient threshold, determining what pixels are connected to a set, and
-                              removing all the pixels below the threshhold that do not display enough change in color.
-                           </p>
-                           <p class="text-justify ">
-                              You can learn more
-                              <a class="text-info " href="https://www.youtube.com/watch?v=sRFM5IEqR2w ">here</a> and see my
-                              <a class="text-info " href=" ">repository.</a>
-                           </p>
-                        </div>
-                     </div>
-                  </div>
-               </div>
-            </div>
-         </div>
-      </div>
-      <!-- Modal 5 -->
-      <div class="project-modal modal fade" id="projectModal5" tabindex="-1" role="dialog" aria-hidden="true">
-         <div class="modal-dialog">
-            <div class="modal-content">
-               <div class="close-modal" data-dismiss="modal">
-                  <div class="lr">
-                     <div class="rl"></div>
-                  </div>
-               </div>
-               <div class="container">
-                  <div class="row">
-                     <div class="col-lg-8 mx-auto">
-                        <div class="modal-body">
-                           <!-- Project Details Go Here -->
-                           <h2 class="text-uppercase">Nexus-Portal-Doors</h2>
-                           <p class="item-intro text-muted">A Semantic Web Solution built in MEAN Stack</p>
-                           <img class="img-fluid d-block mx-auto" src="img/projects/NPDS_flowchart.png" alt="NPDS_flowchart">
-                           <p class="text-justify">
-                              The NEXUS-PORTAl-DOORS System (NPDS) is a meta-anaylsis system that uses a database to register and connect primary research papers based on content, topic, and references. By taking advantage of the semantic guidelines developed by the WWWC, NPDS is
-                              capable of creating a web of related research, linked through references and DOI links.
-                           </p>
-                           <p class="text-justify">
-                              Learn more <a class="text-info" href="https://github.com/Jas1052/BHAVI2016/blob/master/BHAVI2016JLCT/BHAVI2016JLCT.pdf">here</a>
-                           </p>
-                        </div>
-                     </div>
-                  </div>
-               </div>
-            </div>
-         </div>
-      </div>
-      <!-- Modal 6 -->
-      <div class="project-modal modal fade" id="projectModal6" tabindex="-1" role="dialog" aria-hidden="true">
-         <div class="modal-dialog">
-            <div class="modal-content">
-               <div class="close-modal" data-dismiss="modal">
-                  <div class="lr">
-                     <div class="rl"></div>
-                  </div>
-               </div>
-               <div class="container">
-                  <div class="row">
-                     <div class="col-lg-8 mx-auto">
-                        <div class="modal-body">
-                           <!-- Project Details Go Here -->
-                           <h2 class="text-uppercase">Practice Algorithms</h2>
-                           <p class="item-intro text-muted">A Fun Collection</p>
-                           <img class="img-fluid d-block mx-auto" src="img/projects/mini-projects.png" alt="mini-projects">
-                           <p class="text-justify">
-                              A collection of small projects that help me explore the world of CS. When I find time and am curious about an idea that doesn't require a full repository, it falls into this collection. I do this mainly because I have a lot of fun making these.
-                           </p>
-                           <p class="text-justify">
-                              See the repository <a class="text-info" href="https://github.com/Jas1052/mini-projects">here</a>
-                           </p>
-                        </div>
-                     </div>
-                  </div>
-               </div>
-            </div>
-         </div>
-      </div>
-      <!-- Bootstrap core JavaScript -->
-      <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
-      <script src="js/bootstrap/js/bootstrap.bundle.min.js"></script>
-      <!-- Plugin JavaScript -->
-      <script src="js/jquery-easing/jquery.easing.min.js"></script>
-      <!-- Typed -->
-      <script type="text/javascript" src="js/typed.js"></script>
-      <!-- Custom scripts for this template -->
-      <script src="js/custom.js"></script>
-      <!-- scroll reveal -->
-      <script src="https://unpkg.com/scrollreveal/dist/scrollreveal.min.js"></script>
-      <script src="js/scrollreveal.js"></script>
-   </body>
+    </footer>
+
+    <script src="js/main.js" defer></script>
+  </body>
 </html>
