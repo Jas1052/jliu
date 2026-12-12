@@ -96,6 +96,92 @@
   }
 
   /* ------------------------------------------------------------------------
+     Smooth Anchor Scrolling (Eased requestAnimationFrame Animation)
+     ------------------------------------------------------------------------ */
+  let scrollAnimFrame = null;
+
+  const cancelScrollAnim = () => {
+    if (scrollAnimFrame !== null) {
+      cancelAnimationFrame(scrollAnimFrame);
+      scrollAnimFrame = null;
+    }
+  };
+
+  const easeInOutCubic = (t) =>
+    t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+  const smoothScrollTo = (targetY) => {
+    cancelScrollAnim();
+    const startY = window.scrollY;
+    const maxY = Math.max(
+      0,
+      document.documentElement.scrollHeight - window.innerHeight
+    );
+    const clampedTarget = Math.max(0, Math.min(maxY, targetY));
+    const delta = clampedTarget - startY;
+
+    if (Math.abs(delta) < 1) {
+      return;
+    }
+
+    const duration = Math.min(850, Math.max(480, 380 + Math.abs(delta) * 0.25));
+    const startTime = performance.now();
+
+    const step = (now) => {
+      const elapsed = now - startTime;
+      const progress = Math.min(1, elapsed / duration);
+      const eased = easeInOutCubic(progress);
+      window.scrollTo(0, startY + delta * eased);
+
+      if (progress < 1) {
+        scrollAnimFrame = requestAnimationFrame(step);
+      } else {
+        scrollAnimFrame = null;
+      }
+    };
+
+    scrollAnimFrame = requestAnimationFrame(step);
+  };
+
+  ['wheel', 'touchstart', 'mousedown'].forEach((evt) => {
+    window.addEventListener(evt, cancelScrollAnim, { passive: true });
+  });
+
+  window.addEventListener('keydown', (event) => {
+    if (
+      ['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(
+        event.key
+      )
+    ) {
+      cancelScrollAnim();
+    }
+  });
+
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener('click', (event) => {
+      const hash = anchor.getAttribute('href');
+      if (!hash || hash === '#' || hash === '#main-content') return;
+
+      const target = document.querySelector(hash);
+      if (!target) return;
+
+      event.preventDefault();
+
+      const headerOffset = header ? header.offsetHeight + 24 : 24;
+      const targetY =
+        hash === '#top'
+          ? 0
+          : target.getBoundingClientRect().top + window.scrollY - headerOffset;
+
+      smoothScrollTo(targetY);
+
+      if (history.pushState) {
+        history.pushState(null, '', hash);
+      }
+    });
+  });
+
+  /* ------------------------------------------------------------------------
      Active Navigation Link Tracking
      ------------------------------------------------------------------------ */
   const navLinks = Array.from(document.querySelectorAll('.nav-link[href^="#"]'));
