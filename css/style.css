@@ -670,16 +670,6 @@ a:hover {
   margin-bottom: 48px;
 }
 
-.section-kicker {
-  margin: 0 0 8px;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink-muted);
-}
-
 .section-title {
   margin: 0;
   font-family: var(--font-serif);
@@ -941,15 +931,6 @@ a:hover {
 .expertise-card:hover {
   border-color: var(--border-strong);
   box-shadow: var(--shadow-sm);
-}
-
-.expertise-index {
-  display: block;
-  margin-bottom: 10px;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.06em;
-  color: var(--accent);
 }
 
 .expertise-title {
