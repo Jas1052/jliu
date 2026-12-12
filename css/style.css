@@ -1035,58 +1035,8 @@ a:hover {
 }
 
 /* ==========================================================================
-   Contact & Footer
+   Footer
    ========================================================================== */
-
-.contact-section {
-  background: var(--bg-subtle);
-  border-top: 1px solid var(--border);
-  padding: 76px 0;
-}
-
-.contact-box {
-  display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-  gap: 40px;
-  align-items: center;
-}
-
-.contact-title {
-  margin: 0 0 12px;
-  font-family: var(--font-serif);
-  font-size: clamp(1.85rem, 3.2vw, 2.35rem);
-  font-weight: 500;
-  letter-spacing: -0.025em;
-  color: var(--ink);
-}
-
-.contact-copy {
-  margin: 0;
-  font-size: 0.975rem;
-  line-height: 1.65;
-  color: var(--ink-secondary);
-  max-width: 48ch;
-}
-
-.contact-actions {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 14px;
-}
-
-.contact-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 10px;
-}
-
-.email-note {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--ink-muted);
-}
 
 .site-footer {
   padding: 28px 0;
@@ -1218,19 +1168,6 @@ a:hover {
   .section-note {
     text-align: left;
   }
-
-  .contact-box {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
-
-  .contact-actions {
-    align-items: flex-start;
-  }
-
-  .contact-buttons {
-    justify-content: flex-start;
-  }
 }
 
 @media (max-width: 680px) {
@@ -1285,20 +1222,6 @@ a:hover {
   .hero-actions .btn {
     width: 100%;
   }
-
-  .contact-actions,
-  .contact-buttons {
-    width: 100%;
-  }
-
-  .contact-buttons {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .contact-buttons .btn {
-    width: 100%;
-  }
 }
 
 /* ==========================================================================
@@ -1310,7 +1233,6 @@ a:hover {
   .site-header,
   .mobile-menu,
   .hero-actions,
-  .contact-section,
   .site-footer {
     display: none !important;
   }
