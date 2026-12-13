@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Resume Maker - Client-Side LaTeX &amp; PDF Builder</title>
+    <meta
+      name="description"
+      content="Private, browser-only LaTeX and vector PDF resume generator with live Latin Modern typesetting."
+    />
+
+    <link rel="icon" type="image/svg+xml" href="../img/favicon.svg" />
+
+    <!-- Pre-paint theme initialization -->
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem('jasonjliu-resumemaker-theme') === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,500&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/app.css" />
+  </head>
+  <body>
+    <!-- Top Studio Toolbar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="app-brand">
+          <h1 class="app-title">Resume Maker</h1>
+        </div>
+
+        <div class="template-select-wrap">
+          <label class="sr-only" for="template-select">Resume template</label>
+          <select id="template-select" class="select-control" aria-label="Resume template"></select>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <button type="button" class="btn" id="btn-import-json" title="Import resume from JSON file">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="17 8 12 3 7 8" />
+            <line x1="12" y1="3" x2="12" y2="15" />
+          </svg>
+          <span>Import<span class="hide-xs"> .json</span></span>
+        </button>
+
+        <button type="button" class="btn" id="btn-download-json" title="Download resume data as JSON">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span class="hide-xs">Download </span><span>.json</span>
+        </button>
+
+        <button type="button" class="btn" id="btn-download-tex" title="Download compilable LaTeX (.tex)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span class="hide-xs">Download </span><span>.tex</span>
+        </button>
+
+        <button type="button" class="btn btn-primary" id="btn-download-pdf" title="Generate and download vector PDF in browser">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="12" y1="18" x2="12" y2="12" />
+            <polyline points="9 15 12 18 15 15" />
+          </svg>
+          <span class="btn-label"><span class="hide-xs">Download </span>.pdf</span>
+        </button>
+
+        <div class="dropdown">
+          <button
+            type="button"
+            class="btn btn-icon"
+            id="btn-more-toggle"
+            title="More options"
+            aria-label="More options"
+            aria-haspopup="menu"
+            aria-expanded="false"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="1" />
+              <circle cx="19" cy="12" r="1" />
+              <circle cx="5" cy="12" r="1" />
+            </svg>
+          </button>
+          <div class="dropdown-menu" id="more-menu" role="menu">
+            <button type="button" class="dropdown-item" id="action-import-tex" role="menuitem">
+              <span>Import .tex</span>
+              <span class="dropdown-hint">LaTeX</span>
+            </button>
+            <div class="dropdown-divider"></div>
+            <button type="button" class="dropdown-item" id="action-load-sample" role="menuitem">
+              <span>Load Sample</span>
+            </button>
+            <button type="button" class="dropdown-item is-danger" id="action-reset-blank" role="menuitem">
+              <span>Start Blank</span>
+            </button>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="btn btn-icon"
+          id="btn-theme-toggle"
+          aria-label="Toggle studio color theme"
+          aria-pressed="false"
+        >
+          <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" />
+            <path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="m6.34 17.66-1.41 1.41" />
+            <path d="m19.07 4.93-1.41 1.41" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Pane Switcher -->
+    <div class="mobile-pane-bar" role="tablist" aria-label="Workspace view">
+      <button type="button" class="mobile-pane-btn is-active" data-mobile-pane-btn="editor">Editor</button>
+      <button type="button" class="mobile-pane-btn" data-mobile-pane-btn="preview">Live Preview</button>
+    </div>
+
+    <!-- Split Workspace -->
+    <main class="workspace" id="workspace" data-mobile-pane="editor">
+      <!-- Left: Structured Editor -->
+      <section class="editor-pane" aria-label="Resume editor">
+        <nav class="section-tabs" id="section-tabs" aria-label="Resume sections"></nav>
+        <div class="editor-scroll" id="editor-scroll"></div>
+      </section>
+
+      <!-- Right: Live Paper Preview & LaTeX Source -->
+      <section class="preview-pane" aria-label="Resume preview">
+        <div class="preview-toolbar">
+          <div class="preview-mode-switch" role="tablist" aria-label="Preview format">
+            <button type="button" class="mode-btn is-active" data-preview-mode="paper" id="mode-paper">Live Preview</button>
+            <button type="button" class="mode-btn" data-preview-mode="tex" id="mode-tex">LaTeX (.tex)</button>
+          </div>
+
+          <div class="preview-meta">
+            <span class="page-pill" id="page-pill">1 page</span>
+            <button type="button" class="btn btn-sm" id="btn-zoom-toggle">Zoom: Fit</button>
+            <button type="button" class="btn btn-sm" id="btn-copy-tex" hidden>Copy .tex</button>
+          </div>
+        </div>
+
+        <div class="preview-canvas" id="preview-canvas">
+          <div class="sheet-scale-outer" id="sheet-scale-outer">
+            <div class="sheet-scale-inner" id="sheet-scale-inner">
+              <div class="page-break-line" aria-hidden="true"></div>
+              <div id="sheet-host"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tex-view" id="tex-view">
+          <pre class="tex-code-box" id="tex-code"></pre>
+        </div>
+      </section>
+    </main>
+
+    <!-- Hidden File Inputs -->
+    <input type="file" id="file-import-json" accept=".json,application/json" hidden />
+    <input type="file" id="file-import-tex" accept=".tex,text/plain" hidden />
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- Vendored Client-Side PDF Libraries (Zero Server / Zero External CDN) -->
+    <script src="vendor/pdf-lib.min.js"></script>
+    <script src="vendor/fontkit.umd.min.js"></script>
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
